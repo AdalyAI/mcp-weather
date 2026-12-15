@@ -41,7 +41,7 @@ export async function handler(
     validatedArgs = inputSchema.parse(args);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      const errorMessages = error.errors
+      const errorMessages = error.issues
         .map((e) => `${e.path.join('.')}: ${e.message}`)
         .join(', ');
       return { content: [{ type: 'text', text: `Invalid input: ${errorMessages}` }] };
